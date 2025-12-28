@@ -1,0 +1,53 @@
+<div class="modal-backdrop" role="dialog" aria-modal="true" (click)="onBackdropClick()">
+  <div class="modal-content glass-panel" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="closeModal()">×</button>
+
+    <div class="modal-grid" *ngIf="product">
+      <div class="modal-image">
+        <img [src]="product.imageUrl || 'images/electronics.png'" [alt]="product.name">
+      </div>
+
+      <div class="modal-details">
+        <span class="modal-category">{{ product.category }} / {{ product.subCategory }}</span>
+
+        <h2 class="modal-title">{{ product.name }}</h2>
+
+        <div class="modal-price-row">
+          <span class="modal-price">₹{{ product.price }}</span>
+          <span class="stock-status" [class.out]="product.stockQuantity === 0">
+            {{ product.stockQuantity > 0 ? 'In Stock (' + product.stockQuantity + ')' : 'Out of Stock' }}
+          </span>
+        </div>
+
+        <div class="modal-buttons">
+          <button class="add-cart-btn-large" (click)="addToCart()" [disabled]="product.stockQuantity === 0">
+            {{ product.stockQuantity > 0 ? 'Add to Cart' : 'Unavailable' }}
+          </button>
+
+          <a class="buy-now-btn" [href]="'https://example.com/cart?productId=' + product.id + '&type=quickview'" target="_blank" rel="noopener">Buy Now</a>
+        </div>
+
+        <div class="modal-description-block">
+          <h3>Description</h3>
+          <p class="modal-description">{{ product.description }}</p>
+        </div>
+
+        <div class="reviews-section" *ngIf="product.reviews as reviews">
+          <h4>Reviews ({{ reviews.length || 0 }})</h4>
+          <div class="reviews-list" *ngIf="reviews.length > 0">
+            <div class="review-item" *ngFor="let review of reviews">
+              <div class="review-header">
+                <span class="reviewer-name">{{ review.userName }}</span>
+                <span class="review-rating">{{ getRatingStars(review.rating) }}</span>
+              </div>
+              <p class="review-comment">{{ review.comment }}</p>
+              <span class="review-date">{{ review.date }}</span>
+            </div>
+          </div>
+          <p *ngIf="reviews.length === 0" class="no-reviews">No reviews yet.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

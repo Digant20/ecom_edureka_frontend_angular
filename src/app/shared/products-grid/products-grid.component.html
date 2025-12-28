@@ -1,0 +1,32 @@
+<div class="products-grid">
+  <ng-container *ngIf="products && products.length > 0; else empty">
+    <article *ngFor="let product of products" class="product-card glass-panel" (click)="onOpen(product)" role="article" tabindex="0">
+      <div class="product-image-wrapper">
+        <img [src]="product.imageUrl || 'images/electronics.png'" [alt]="product.name" class="product-img">
+        <!-- <span class="product-badge" aria-label="product-badge">{{ (product.reviews && product.reviews.length ? 'Top' : 'New') }}</span> -->
+      </div>
+
+      <div class="product-info">
+        <span class="product-category">{{ product.category }}</span>
+        <h3>{{ product.name }}</h3>
+        <div class="product-rating" aria-label="Rating" *ngIf="product.reviews && product.reviews.length">
+          <span class="stars">{{ getAverageRating(product.reviews) | number:'1.1-1' }} ⭐</span>
+        </div>
+        <p class="product-desc">{{ product.description }}</p>
+        <div class="product-footer">
+          <span class="product-price">₹{{ product.price }}</span>
+          <div class="product-actions">
+            <button class="add-cart-btn" (click)="onAdd(product.id, $event)" aria-label="Add to cart">Add to Cart</button>
+            <a class="add-cart-anchor" [href]="'https://example.com/cart?productId=' + product.id + '&type=mock'" target="_blank" rel="noopener" (click)="$event.stopPropagation()">Buy Now</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </ng-container>
+
+  <ng-template #empty>
+    <div class="no-results glass-panel">
+      <p>{{ emptyMessage }}</p>
+    </div>
+  </ng-template>
+</div>
